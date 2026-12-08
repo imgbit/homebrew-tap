@@ -1,8 +1,8 @@
 class PipelineMonitor < Formula
   desc "See a running GStreamer pipeline live in your browser"
   homepage "https://github.com/imgbit/pipeline-monitor"
-  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "14b414f9a2f2d08258731e44ebc885583f62f9a479013324fbce72d70affe257"
+  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "da785482e684a9146ec5b57e636a3896b3cf01588b987178d6569c38510093fb"
   license "LGPL-2.1-or-later"
   head "https://github.com/imgbit/pipeline-monitor.git", branch: "main"
 
@@ -15,7 +15,8 @@ class PipelineMonitor < Formula
   depends_on "libsoup"
 
   def install
-    system "meson", "setup", "build", *std_meson_args
+    # Only LGPL code: the add-on module header (GPL) is not installed.
+    system "meson", "setup", "build", "-Dlgpl_only=true", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
@@ -56,5 +57,6 @@ class PipelineMonitor < Formula
     assert_match "pipelinemonitor #{version}", shell_output("./load #{plugin}")
     assert_match "pipeline-monitor #{version}",
                  shell_output("#{bin}/pipeline-monitor --version")
+    refute_path_exists include/"pipeline-monitor"
   end
 end
