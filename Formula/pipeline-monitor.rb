@@ -1,8 +1,8 @@
 class PipelineMonitor < Formula
   desc "See a running GStreamer pipeline live in your browser"
   homepage "https://github.com/imgbit/pipeline-monitor"
-  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "16188d58b36558f8f06658881a08ed3130975051ee071d018e73bc229f9d6fa8"
+  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.18.1.tar.gz"
+  sha256 "8baacac076abc662d1181ba809962e34b7822cc6c92e8ae4e03b97737f57e7ad"
   license "LGPL-2.1-or-later"
   head "https://github.com/imgbit/pipeline-monitor.git", branch: "main"
 
