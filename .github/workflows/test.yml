@@ -12,7 +12,8 @@ jobs:
   formula:
     name: ${{ matrix.formula }} (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    # Intel: Homebrew builds most dependencies from source there.
+    timeout-minutes: ${{ matrix.runner == 'macos-15-intel' && 120 || 45 }}
     strategy:
       fail-fast: false
       matrix:
