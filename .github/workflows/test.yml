@@ -1,7 +1,8 @@
 name: Test
 
-# Builds every formula from source on Apple Silicon and Intel, runs its
-# test and the audit.
+# Builds every formula from source on Apple Silicon, runs its test and the
+# audit. Not on Intel: Homebrew no longer supports Intel Macs (no bottles,
+# since September 2026).
 on:
   push:
     branches: [main]
@@ -12,13 +13,12 @@ jobs:
   formula:
     name: ${{ matrix.formula }} (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
-    # Intel: Homebrew builds most dependencies from source there.
-    timeout-minutes: ${{ matrix.runner == 'macos-15-intel' && 120 || 45 }}
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         formula: [pipeline-monitor]
-        runner: [macos-latest, macos-15-intel]
+        runner: [macos-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Tap this repository
