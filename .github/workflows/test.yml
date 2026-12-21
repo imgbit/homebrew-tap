@@ -20,7 +20,7 @@ jobs:
         formula: [pipeline-monitor]
         runner: [macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Tap this repository
         run: brew tap imgbit/tap "$GITHUB_WORKSPACE"
       # Homebrew 7 loads formulae of other taps only once they are trusted.
