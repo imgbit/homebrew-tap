@@ -1,8 +1,8 @@
 class PipelineMonitor < Formula
   desc "See a running GStreamer pipeline live in your browser"
   homepage "https://github.com/imgbit/pipeline-monitor"
-  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "dca0bf87b9f11195986ba68d0a8e01b2a388f69bcad172aa91450bd955a81931"
+  url "https://github.com/imgbit/pipeline-monitor/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "75593f2d583bc88b22eea373590a62b3105a65f3b37959b7235da669742963ab"
   license "LGPL-2.1-or-later"
   head "https://github.com/imgbit/pipeline-monitor.git", branch: "main"
 
@@ -57,6 +57,8 @@ class PipelineMonitor < Formula
     assert_match "pipelinemonitor #{version}", shell_output("./load #{plugin}")
     assert_match "pipeline-monitor #{version}",
                  shell_output("#{bin}/pipeline-monitor --version")
+    assert_match "watch URI --sync-test",
+                 shell_output("#{bin}/pipeline-monitor sync-source --help")
     refute_path_exists include/"pipeline-monitor"
   end
 end
